@@ -1,0 +1,370 @@
+{% extends 'base.html' %}
+{% block title %}{{ house.house_name|default:'Property Details' }} - RentSpotter{% endblock %}
+
+{% block extra_css %}
+<style>
+    .detail-container {
+        max-width: 1000px;
+        margin: 3rem auto 5rem;
+        padding: 0 1.25rem;
+    }
+
+    .property-hero {
+        position: relative;
+        margin-bottom: 2.5rem;
+    }
+
+    .main-image {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s ease;
+    }
+
+    .property-hero:hover .main-image {
+        transform: scale(1.02);
+    }
+
+    .property-info {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        margin-bottom: 2.5rem;
+    }
+
+    .property-title {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .property-type {
+        font-size: 1.1rem;
+        color: var(--accent-gold);
+        font-weight: 500;
+        background: rgba(201, 162, 39, 0.12);
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 1rem;
+    }
+
+    .property-price {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--accent-gold);
+        margin-bottom: 1.2rem;
+    }
+
+    .property-desc {
+        font-size: 1.05rem;
+        color: var(--gray);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+
+    .property-location {
+        font-size: 1rem;
+        color: var(--gray);
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .property-location i {
+        color: var(--accent-gold);
+        font-size: 1.2rem;
+    }
+
+    .gallery {
+        margin-bottom: 2.5rem;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .gallery-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 12px;
+        transition: transform 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .gallery-image:hover {
+        transform: scale(1.05);
+    }
+
+    .map-section {
+        margin-bottom: 2.5rem;
+    }
+
+    .map-iframe {
+        width: 100%;
+        height: 400px;
+        border-radius: 16px;
+        border: 0;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .directions-link {
+        display: block;
+        text-align: center;
+        margin-top: 1rem;
+        color: var(--accent-gold);
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .directions-link:hover {
+        color: var(--accent-gold-hover);
+        text-decoration: underline;
+    }
+
+    .landlord-section {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .landlord-toggle {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: var(--primary);
+        cursor: pointer;
+        margin-bottom: 1.5rem;
+    }
+
+    .landlord-toggle i {
+        color: var(--accent-gold);
+        transition: transform 0.3s ease;
+    }
+
+    .landlord-toggle.active i {
+        transform: rotate(180deg);
+    }
+
+    .landlord-details {
+        display: none;
+        animation: fadeIn 0.3s ease;
+    }
+
+    .landlord-details.show {
+        display: block;
+    }
+
+    .landlord-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--accent-gold);
+        margin-bottom: 1rem;
+    }
+
+    .default-avatar {
+        width: 120px;
+        height: 120px;
+        background: var(--gray);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: var(--card-bg);
+        margin-bottom: 1rem;
+        border: 3px solid var(--accent-gold);
+    }
+
+    .landlord-name {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .landlord-bio {
+        font-size: 1rem;
+        color: var(--gray);
+        margin-bottom: 1.5rem;
+    }
+
+    .landlord-contact ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .landlord-contact li {
+        font-size: 1rem;
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .landlord-contact i {
+        color: var(--accent-gold);
+        font-size: 1.2rem;
+    }
+
+    .login-prompt {
+        text-align: center;
+        color: var(--gray);
+        font-size: 1rem;
+        margin-top: 1rem;
+    }
+
+    .login-prompt a {
+        color: var(--accent-gold);
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .login-prompt a:hover {
+        text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .main-image {
+            height: 300px;
+        }
+
+        .gallery-grid {
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        }
+
+        .gallery-image {
+            height: 140px;
+        }
+
+        .map-iframe {
+            height: 300px;
+        }
+
+        .property-info,
+        .landlord-section {
+            padding: 1.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="detail-container">
+    <div class="property-hero">
+        <img src="{{ house.main_image.url }}" alt="{{ house.house_name|default:'Main Property Image' }}"
+            class="main-image">
+    </div>
+
+    <div class="property-info">
+        <h1 class="property-title">{{ house.house_name|default:'Unnamed Property' }}</h1>
+        <span class="property-type">{{ house.house_type|default:'Not specified' }}</span>
+        <div class="property-price">₹{{ house.price }}</div>
+        <p class="property-desc">{{ house.description }}</p>
+        <p class="property-location"><i class="fas fa-map-marker-alt"></i> {{ house.landmark }}, {{ house.city }}, 
+            {{house.dist }}, {{ house.state }}, {{ house.country }} - {{ house.pincode }}</p>
+    </div>
+
+    {% if extra_images %}
+    <div class="gallery">
+        <h2 class="section-title">Gallery</h2>
+        <div class="gallery-grid">
+            {% for img in extra_images %}
+            <img src="{{ img.image.url }}" alt="Extra Image" class="gallery-image">
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="map-section">
+        <h2 class="section-title">Location Map</h2>
+        {% if address_query %}
+        <div style="position: relative;">
+            <a href="https://www.google.com/maps/dir/?api=1&destination={{ address_query|urlencode }}" target="_blank"
+                rel="noopener noreferrer" aria-label="Open directions in Google Maps">
+                <iframe class="map-iframe" frameborder="0"
+                    src="https://www.google.com/maps?q={{ address_query|urlencode }}&output=embed" allowfullscreen=""
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </a>
+            <a href="https://www.google.com/maps/dir/?api=1&destination={{ address_query|urlencode }}" target="_blank"
+                rel="noopener noreferrer" class="directions-link">
+                Get Directions on Google Maps
+            </a>
+
+
+        </div>
+        {% else %}
+        <p style="text-align: center; color: var(--gray);">No address information available for this property.</p>
+        {% endif %}
+    </div>
+
+    <div class="landlord-section">
+        <div class="landlord-toggle" onclick="toggleLandlordDetails()">
+            <h2 class="section-title" style="margin-bottom: 0; text-align: left;">Landlord Information</h2>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+
+        <div class="landlord-details" id="landlordDetails">
+            {% if user.is_authenticated %}
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                {% if landlord.avatar %}
+                <img src="{{ landlord.avatar.url }}" alt="{{ landlord.first_name }}'s Avatar" class="landlord-avatar">
+                {% else %}
+                <div class="default-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                {% endif %}
+            </div>
+            <div class="landlord-name">{{ landlord.first_name }} {{ landlord.last_name }}</div>
+            <p class="landlord-bio">{{ landlord.bio|default:'No bio available.' }}</p>
+            <div class="landlord-contact">
+                <ul>
+                    <li><i class="fas fa-envelope"></i> {{ landlord.email }}</li>
+                    <li><i class="fas fa-phone"></i> {{ landlord.mobile|default:'Not available' }}</li>
+                </ul>
+            </div>
+            {% else %}
+            <p class="login-prompt">Please <a href="{% url 'login' %}">login</a> to view landlord contact details.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_script %}
+<script>
+    function toggleLandlordDetails() {
+        const details = document.getElementById('landlordDetails');
+        const toggle = document.querySelector('.landlord-toggle');
+        details.classList.toggle('show');
+        toggle.classList.toggle('active');
+    }
+</script>
+{% endblock %}

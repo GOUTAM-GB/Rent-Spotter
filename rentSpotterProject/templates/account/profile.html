@@ -1,0 +1,293 @@
+{% extends 'base.html' %}
+{% block title %}Profile - RentSpotter{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-container {
+        max-width: 900px;
+        margin: 3rem auto 5rem;
+        padding: 0 1rem;
+    }
+
+    .profile-card {
+        background: var(--card-bg);
+        padding: 2.5rem 2rem;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        margin-bottom: 2rem;
+    }
+
+    .profile-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+
+    .profile-header h1 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .profile-header .avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--accent-gold);
+        margin-bottom: 1rem;
+    }
+
+    .profile-header .default-avatar {
+        width: 120px;
+        height: 120px;
+        background: var(--gray);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: var(--card-bg);
+        margin-bottom: 1rem;
+    }
+
+    .profile-section {
+        margin-bottom: 3rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .role-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .role-btn {
+        padding: 1rem;
+        background: var(--accent-gold);
+        color: #111111;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .role-btn:hover {
+        background: var(--accent-gold-hover);
+        transform: translateY(-2px);
+    }
+
+    .profile-info ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .profile-info li {
+        margin-bottom: 1rem;
+        font-size: 1rem;
+        color: var(--text);
+    }
+
+    .profile-info li strong {
+        color: var(--primary);
+        font-weight: 600;
+    }
+
+    .update-btn {
+        display: block;
+        width: max-content;
+        margin: 2rem auto 0;
+        padding: 0.8rem 1.6rem;
+        background: var(--accent-gold);
+        color: #111111;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .update-btn:hover {
+        background: var(--accent-gold-hover);
+    }
+
+    .update-form {
+        display: none;
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background: var(--bg);
+        border-radius: 12px;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--primary);
+    }
+
+    input[type="file"],
+    input[type="text"],
+    textarea {
+        width: 100%;
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-size: 1rem;
+        background: var(--card-bg);
+        color: var(--text);
+    }
+
+    textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: var(--accent-gold);
+        box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
+    }
+
+
+
+
+
+    @media (max-width: 768px) {
+        .profile-header h1 {
+            font-size: 2rem;
+        }
+
+        .profile-card {
+            padding: 2rem 1.5rem;
+        }
+
+        .role-form {
+            max-width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-card">
+        <div class="profile-header">
+            {% if role_data.avatar %}
+            <img src="{{ role_data.avatar.url }}" class="avatar" alt="Profile Avatar">
+            {% else %}
+            <div class="default-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            {% endif %}
+            <h1>Welcome, {{ user.username }}</h1>
+        </div>
+
+        {% if not profile.role_selected %}
+        <div class="profile-section">
+            <h2 class="section-title">Choose Your Role</h2>
+            <form method="POST" class="role-form">
+                {% csrf_token %}
+                <button type="submit" name="role" value="landlord" class="role-btn">I am a Landlord</button>
+                <button type="submit" name="role" value="tenant" class="role-btn">I am a Tenant</button>
+            </form>
+        </div>
+        {% else %}
+        <div class="profile-section">
+            <h2 class="section-title">Your Profile</h2>
+            <p style="text-align: center; font-weight: 600; color: var(--accent-gold); margin-bottom: 1.5rem;">
+                Role: {{ profile.role|title }}
+            </p>
+            <div class="profile-info">
+                <ul>
+                    <li><strong>First Name:</strong> {{ role_data.first_name }}</li>
+                    <li><strong>Last Name:</strong> {{ role_data.last_name }}</li>
+                    <li><strong>Email:</strong> {{ role_data.email }}</li>
+                    {% if profile.role == "landlord" %}
+                    <li><strong>Mobile:</strong> {{ role_data.mobile|default:"Not set" }}</li>
+                    <li><strong>Bio:</strong> {{ role_data.bio|default:"Not set" }}</li>
+                    {% endif %}
+                </ul>
+            </div>
+
+
+            <button class="update-btn" onclick="toggleUpdateForm()">Update Profile</button>
+
+        </div>
+        {% endif %}
+
+
+        <div id="updateForm" class="update-form">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="hidden" name="update_profile" value="1">
+
+                <div class="form-group">
+                    <label for="avatar">Update Avatar</label>
+                    <input type="file" name="avatar" id="avatar">
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile</label>
+                    <input type="text" name="mobile" id="mobile" value="{{ role_data.mobile|default:'' }}"
+                        placeholder="Enter your mobile number">
+                </div>
+
+                {% if profile.role == "landlord" %}
+                <div class="form-group">
+                    <label for="bio">House Rules & Rental Policy</label>
+                    <textarea name="bio" id="bio" placeholder="Tell us about yourself">{{ role_data.bio|default:'' }}</textarea>
+                </div>
+                {% else %}
+                <div class="form-group">
+                    <label for="bio">Bio</label>
+                    <textarea name="bio" id="bio"
+                        placeholder="Tell us about yourself">{{ role_data.bio|default:'' }}</textarea>
+                </div>
+                {% endif %}
+
+                <button type="submit" class="btn-submit"
+                    style="width: 100%; background: var(--accent-gold); color: #111111; border: none; border-radius: 10px; font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">
+                    Save Changes
+                </button>
+            </form>
+        </div>
+
+
+        {% if show_success %}
+        <div
+            style="padding: 1rem; margin: 1.5rem 0; border-radius: 10px; background: #d1fae5; color: #065f46; text-align: center; font-weight: 500;">
+            Your role has been saved successfully.
+        </div>
+        {% endif %}
+    </div>
+
+
+</div>
+
+{% endblock %}
+
+{% block extra_script %}
+<script>
+    function toggleUpdateForm() {
+        const form = document.getElementById('updateForm');
+        form.style.display = form.style.display === 'block' ? 'none' : 'block';
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,100 @@
+
+{% extends 'base.html' %}
+{% block title %} Rent Spotter - Home {% endblock %}
+
+
+{% block content %}
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Find Your Perfect Rental Home, Hassle-Free</h1>
+            <p>Verified listings, direct owner contact, no brokerage fees. Search thousands of apartments, houses, and
+                villas across India.</p>
+            <form class="search-form" action="{% url 'properties' %}" method="get">
+                <input type="text" name="location" placeholder="Location (e.g., Hyderabad, Bangalore, Mumbai)" required>
+                <select name="house_type">
+                    <option value="">Property Type</option>
+                    <option value="Apartment">Apartment</option>
+                    <option value="Independent House">Independent House</option>
+                    <option value="Villa">Villa</option>
+                    <option value="Hostel">Hostel</option>
+                </select>
+                <input type="number" name="max_price" placeholder="Max Budget (₹)">
+                <button type="submit" class="btn btn-primary btn-large">Search Now</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Why Choose -->
+    <section style="padding: 6rem 0; background: var(--bg);">
+        <div class="container">
+            <h2 class="section-title">Why Choose RentSpotter?</h2>
+            <div class="card-grid">
+                <div class="card-item">
+                    <div class="card-icon"><i class="fa fa-check-circle"></i></div>
+                    <h3>100% Verified Listings</h3>
+                    <p>Every property is checked by our team to ensure authenticity and accuracy.</p>
+                </div>
+                <div class="card-item">
+                    <div class="card-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>No Brokerage</h3>
+                    <p>Connect directly with owners and save thousands on brokerage fees.</p>
+                </div>
+                <div class="card-item">
+                    <div class="card-icon"><i class="fas fa-images"></i></div>
+                    <h3>Real Photos & Videos</h3>
+                    <p>See actual images and virtual tours before you visit.</p>
+                </div>
+                <div class="card-item">
+                    <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
+                    <h3>Easy Scheduling</h3>
+                    <p>Book property visits instantly with our in-app calendar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section style="padding: 6rem 0; background: var(--card-bg);">
+        <div class="container">
+            <h2 class="section-title">How RentSpotter Works</h2>
+            <div class="card-grid">
+                <div class="card-item">
+                    <div class="card-icon"><i class="fas fa-search"></i></div>
+                    <h3>Search Properties</h3>
+                    <p>Use filters to find homes that match your needs and budget.</p>
+                </div>
+                <div class="card-item">
+                    <div class="card-icon"><i class="fas fa-eye"></i></div>
+                    <h3>View Details</h3>
+                    <p>Check photos, amenities, and owner information.</p>
+                </div>
+                <div class="card-item">
+                    <div class="card-icon"><i class="fas fa-phone-volume"></i></div>
+                    <h3>Contact Owner</h3>
+                    <p>Message or call directly — no middlemen.</p>
+                </div>
+                <div class="card-item">
+                    <div class="card-icon"><i class="fas fa-key"></i></div>
+                    <h3>Move In</h3>
+                    <p>Visit, finalize, and start your new chapter!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Find Your Next Home?</h2>
+            <p>Join thousands of happy renters who found their perfect place on RentSpotter.</p>
+            <a href="" class="btn btn-primary btn-large">Browse Properties</a>
+            <a href="" class="btn btn-primary btn-large"
+                style="margin-left: 1rem; background: white; color: var(--primary);">Create Free Account</a>
+        </div>
+    </section>
+    
+{% endblock %}
+
+   
+
