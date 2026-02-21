@@ -6,6 +6,7 @@ from django.contrib import messages
 from django.core.files.storage import default_storage
 from django.core.paginator import Paginator
 from django.db.models import Q
+from decimal import Decimal, InvalidOperation
 # Create your views here.
 
 def about(request):
@@ -94,25 +95,33 @@ def UploadHouseView(request):
 def property_list_view(request):
     houses = House.objects.all().order_by('-created_at')
 
-    # 🔎 Filters
-    location = request.GET.get('location')
-    house_type = request.GET.get('house_type')
-    max_price = request.GET.get('max_price')
+    # Get and clean inputs
+    location = request.GET.get('location', '').strip()
+    house_type = request.GET.get('house_type', '').strip()
+    max_price = request.GET.get('max_price', '').strip()
 
+    # 🔎 Location filter
     if location:
         houses = houses.filter(
             Q(city__icontains=location) |
             Q(dist__icontains=location) |
-            Q(state__icontains=location)
+            Q(state__icontains=location) |
+            Q(landmark__icontains=location)
         )
 
+    # 🏠 Type filter
     if house_type:
         houses = houses.filter(house_type=house_type)
 
+    # 💰 Price filter (safe conversion)
     if max_price:
-        houses = houses.filter(price__lte=max_price)
+        try:
+            max_price_value = Decimal(max_price)
+            houses = houses.filter(price__lte=max_price_value)
+        except (InvalidOperation, ValueError):
+            pass  # Ignore invalid price input
 
-    # 📄 Pagination (20 per page)
+    # 📄 Pagination
     paginator = Paginator(houses, 20)
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)

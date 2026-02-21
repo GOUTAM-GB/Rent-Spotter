@@ -249,18 +249,12 @@
                         placeholder="Enter your mobile number">
                 </div>
 
-                {% if profile.role == "landlord" %}
-                <div class="form-group">
-                    <label for="bio">House Rules & Rental Policy</label>
-                    <textarea name="bio" id="bio" placeholder="Tell us about yourself">{{ role_data.bio|default:'' }}</textarea>
-                </div>
-                {% else %}
                 <div class="form-group">
                     <label for="bio">Bio</label>
                     <textarea name="bio" id="bio"
                         placeholder="Tell us about yourself">{{ role_data.bio|default:'' }}</textarea>
                 </div>
-                {% endif %}
+                
 
                 <button type="submit" class="btn-submit"
                     style="width: 100%; background: var(--accent-gold); color: #111111; border: none; border-radius: 10px; font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">
