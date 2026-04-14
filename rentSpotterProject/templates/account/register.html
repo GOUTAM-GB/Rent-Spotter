@@ -4,7 +4,7 @@
 {% block extra_css %}
 <style>
     .form-container {
-        max-width: 460px;
+        max-width: 480px;
         margin: 3rem auto 5rem;
     }
 
@@ -31,7 +31,7 @@
     }
 
     .form-group {
-        margin-bottom: 1.6rem;
+        margin-bottom: 1.4rem;
     }
 
     label {
@@ -59,6 +59,28 @@
         box-shadow: 0 0 0 3px rgba(201,162,39,0.15);
     }
 
+    .field-hint {
+        font-size: 0.8rem;
+        color: var(--gray);
+        margin-top: 0.35rem;
+    }
+
+    .otp-note {
+        background: rgba(201,162,39,0.10);
+        border: 1px solid rgba(201,162,39,0.35);
+        border-radius: 10px;
+        padding: 0.85rem 1rem;
+        font-size: 0.88rem;
+        color: var(--text);
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+
+    .otp-note i {
+        color: var(--accent-gold);
+        margin-right: 0.4rem;
+    }
+
     .btn-submit {
         width: 100%;
         padding: 1.05rem;
@@ -70,6 +92,10 @@
         font-weight: 600;
         cursor: pointer;
         transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
     }
 
     .btn-submit:hover {
@@ -108,7 +134,13 @@
 <div class="form-container">
     <div class="form-card">
         <h1>Create Your Account</h1>
-        <p class="subtitle">Join RentSpotter and start finding your perfect rental home today</p>
+        <p class="subtitle">Join RentSpotter and find your perfect rental home today</p>
+
+        <div class="otp-note">
+            <i class="fas fa-shield-alt"></i>
+            We will send a <strong>6-digit OTP</strong> to both your <strong>email</strong> and
+            <strong>mobile number</strong> to verify your identity before creating your account.
+        </div>
 
         <form method="post">
             {% csrf_token %}
@@ -134,11 +166,20 @@
             </div>
 
             <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" name="password" id="password" required placeholder="••••••••">
+                <label for="mobile">Mobile Number</label>
+                <input type="tel" name="mobile" id="mobile" required placeholder="+91 9876543210">
+                <p class="field-hint"><i class="fas fa-info-circle"></i> Include your country code (e.g. <strong>+91</strong> for India). An OTP will be sent to this number.</p>
             </div>
 
-            <button type="submit" class="btn-submit">Sign Up</button>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" required placeholder="••••••••">
+                <p class="field-hint">Min. 7 characters with at least one number.</p>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-paper-plane"></i> Send OTPs &amp; Continue
+            </button>
         </form>
 
         <p class="login-link">
@@ -147,4 +188,4 @@
     </div>
 </div>
 
-{% endblock %}
+{% endblock %}

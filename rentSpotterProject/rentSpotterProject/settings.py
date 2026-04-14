@@ -133,8 +133,13 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL='login'
 
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST ="smtp.gmail.com"
+EMAIL_HOST = "smtp.gmail.com"
 EMAIL_USE_TLS = True
 EMAIL_PORT = 587
 EMAIL_HOST_USER = "badagharagoutam@gmail.com"
 EMAIL_HOST_PASSWORD = "rjpejamycmdydvey"
+
+# ─── Fast2SMS Free API (for Indian OTP SMS) ───────────────────────────────────
+# Sign up FREE at https://www.fast2sms.com/ → Dev API section → copy your key
+# Paste your API key from fast2sms.com dashboard below:
+FAST2SMS_API_KEY = "tPYfseJ2pTADXj0E3wdN7UQiGI86glBbCFm5ShLkyVaoHn4WzKPNvmCY0ujT9JxUepsXdOM34ntaR2o1"

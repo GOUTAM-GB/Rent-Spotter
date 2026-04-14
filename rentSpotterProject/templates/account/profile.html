@@ -216,13 +216,12 @@
             </p>
             <div class="profile-info">
                 <ul>
+                    <li><strong>Username (User ID):</strong> {{ user.username }}</li>
                     <li><strong>First Name:</strong> {{ role_data.first_name }}</li>
                     <li><strong>Last Name:</strong> {{ role_data.last_name }}</li>
                     <li><strong>Email:</strong> {{ role_data.email }}</li>
-                    {% if profile.role == "landlord" %}
                     <li><strong>Mobile:</strong> {{ role_data.mobile|default:"Not set" }}</li>
                     <li><strong>Bio:</strong> {{ role_data.bio|default:"Not set" }}</li>
-                    {% endif %}
                 </ul>
             </div>
 
@@ -237,6 +236,30 @@
             <form method="POST" enctype="multipart/form-data">
                 {% csrf_token %}
                 <input type="hidden" name="update_profile" value="1">
+
+                <div class="form-group">
+                    <label for="username">Username (User ID)</label>
+                    <input type="text" name="username" id="username" value="{{ user.username|default:'' }}"
+                        placeholder="Enter your username">
+                </div>
+
+                <div class="form-group">
+                    <label for="first_name">First Name</label>
+                    <input type="text" name="first_name" id="first_name" value="{{ role_data.first_name|default:'' }}"
+                        placeholder="Enter your first name">
+                </div>
+
+                <div class="form-group">
+                    <label for="last_name">Last Name</label>
+                    <input type="text" name="last_name" id="last_name" value="{{ role_data.last_name|default:'' }}"
+                        placeholder="Enter your last name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" name="email" id="email" value="{{ role_data.email|default:'' }}"
+                        placeholder="Enter your email">
+                </div>
 
                 <div class="form-group">
                     <label for="avatar">Update Avatar</label>
